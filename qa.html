@@ -6,7 +6,7 @@ const frame=document.getElementById('preview');
 frame.addEventListener('load',()=>{
 const w=frame.contentWindow,d=w.document,checks=[];
 const test=(label,ok)=>checks.push((ok?'PASS: ':'FAIL: ')+label);
-test('390 px viewport with no horizontal scroll',w.innerWidth===390&&d.documentElement.scrollWidth===390);
+test('390 px viewport with no horizontal scroll',w.innerWidth===390&&d.documentElement.scrollWidth<=d.documentElement.clientWidth);
 const name=d.querySelector('#name'),email=d.querySelector('#email'),form=d.querySelector('#signup');
 const signup=form.querySelector('button[type=submit]');
 const described=input=>input.getAttribute('aria-describedby').split(/\s+/).some(id=>d.getElementById(id)?.textContent.trim());
